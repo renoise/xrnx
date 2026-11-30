@@ -1,0 +1,18 @@
+// Project-local Zed settings, mirroring .vscode/settings.json.
+// See https://zed.dev/docs/configuring-zed
+{
+	"lsp": {
+		"lua-language-server": {
+			"settings": {
+				"Lua": {
+					"workspace": {
+						"library": ["./definitions"]
+					},
+					"runtime": {
+						"plugin": "./definitions/plugin.lua"
+					}
+				}
+			}
+		}
+	}
+}
