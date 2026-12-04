@@ -28,7 +28,7 @@ renoise.tool():add_menu_entry {
 
 You can place your entries in any context menu or window menu in Renoise. To do so, specify the target menu category in the `name` property.
 
-For a complete list of available menu locations, see the API documentation for [`ToolMenuEntry`](../API/renoise/renoise.ScriptingTool.md#toolmenuentry).
+For a complete list of available menu locations, see the API documentation for [`ToolMenuEntry`](../API/renoise/renoise.ScriptingTool.md#ToolMenuEntry).
 
 ### Separating Entries
 
@@ -88,7 +88,7 @@ The scope, topic, and name of the key binding are defined in the `name` property
 
 *   `binding_name`: This is the display name of the binding.
 
-For a list of available scopes, see the API documentation for [`ToolKeybindingEntry`](../API/renoise/renoise.ScriptingTool.md#toolkeybindingentry).
+For a list of available scopes, see the API documentation for [`ToolKeybindingEntry`](../API/renoise/renoise.ScriptingTool.md#ToolKeybindingEntry).
 
 ### Separating entries
 
@@ -125,7 +125,7 @@ renoise.app():show_custom_dialog(
 
 See the API docs for [`renoise.app():show_custom_dialog`](../API/renoise/renoise.Application.md#show_custom_dialog) for more info.
 
-The optional `key_handler_func` allows you to capture keyboard events in the dialog. See the API docs for [`KeyHandler`](../API/renoise/renoise.Application.md#key_handler) for details.
+The optional `key_handler_func` allows you to capture keyboard events in the dialog. See the API docs for [`KeyHandler`](../API/renoise/renoise.Application.md#KeyHandler) for details.
 
 ### Creating Views with ViewBuilder
 
