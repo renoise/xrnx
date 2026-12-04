@@ -32,7 +32,7 @@ jobs:
       - name: Validate links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --offline --root-dir "$GITHUB_WORKSPACE/book" book
+          args: --no-progress --offline --include-fragments --root-dir "$GITHUB_WORKSPACE/book" book
           fail: true
 
       - name: Upload
