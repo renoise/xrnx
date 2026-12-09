@@ -28,7 +28,7 @@ local db, status, error = renoise.SQLite.open("./test.db", "ro") -- read-only
 print("Open:", db.is_open, db.error_code, db.error_message)
 
 local stm = db:prepare("SELECT * from numbers")
-print("Read:", stm.columns, stm.unames)
+print("Read:", stm.columns, table.concat(stm.names, ", "))
 
 for k in stm:rows() do
  rprint(k) 
