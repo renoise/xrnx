@@ -408,7 +408,7 @@ Below is a timeline of the different events that happen regarding songs while Re
 1. Renoise boots up
 2. Your tool's `main.lua` is executed
 3. Two things happen without a strict order
-	* A `Song` is loaded and [`app_new_document`](../API/renoise/renoise.ScriptingTool.md#app_new_document_observable--renoisedocumentobservable) fires
+	* A `Song` is loaded and [`app_new_document`](../API/renoise/renoise.ScriptingTool.md#app_new_document_observable) fires
 	* The user's saved preferences are loaded for your `Tool` and [`tool_finished_loading`](../API/renoise/renoise.ScriptingTool.md#tool_finished_loading_observable) fires
 
 ### User loads a new song
