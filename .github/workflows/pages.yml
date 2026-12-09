@@ -7,6 +7,13 @@ on:
   push:
     branches:
       - master
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Cancel outdated PR runs, but never cancel a running deployment on master
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -26,8 +33,11 @@ jobs:
       - name: Build the API
         run: cargo run
 
+      - name: Install cargo-binstall
+        uses: cargo-bins/cargo-binstall@main
+
       - name: Install mdbook
-        run: cargo install mdbook@^0.5
+        run: cargo binstall -y mdbook@^0.5
 
       - name: Build the book
         run: mdbook build
@@ -38,8 +48,7 @@ jobs:
           args: --no-progress --offline --include-fragments --root-dir "$GITHUB_WORKSPACE/book" book
           fail: true
 
-      # the steps below only run on pushes to master, not on PRs
-      
+      # Steps below only run on pushes to master, not on PRs
       - name: Create XRNX_Starter_Pack
         if: github.ref_name == 'master'
         run: |
